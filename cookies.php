@@ -1,4 +1,5 @@
 <?php
+defined('APP_ROOT') || define('APP_ROOT', __DIR__);
 include 'includes/data.php';
 $page_title = "Cookie Policy | " . $author_name;
 include 'components/header.php';

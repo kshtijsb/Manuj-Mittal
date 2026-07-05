@@ -1,10 +1,11 @@
 <?php
+defined('APP_ROOT') || define('APP_ROOT', __DIR__);
 require_once 'includes/data.php';
 $page_title = "Manuj Mittal";
 include 'components/header.php';
 
 // Check for subscriber status
-$status = $_GET['status'] ?? null;
+$status = isset($_GET['status']) ? htmlspecialchars($_GET['status'], ENT_QUOTES, 'UTF-8') : null;
 ?>
 
 

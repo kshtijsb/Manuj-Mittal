@@ -1,4 +1,5 @@
 <?php
+defined('APP_ROOT') || define('APP_ROOT', __DIR__);
 require_once 'includes/data.php';
 $page_title = "Professional | Manuj Mittal";
 include 'components/header.php';

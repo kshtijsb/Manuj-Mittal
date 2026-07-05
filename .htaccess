@@ -1,10 +1,92 @@
 RewriteEngine On
 
-# Redirect .php URLs to clean URLs (301 permanent)
+# ─────────────────────────────────────────────────────────────────
+# 1. FORCE HTTPS (uncomment on production — requires a valid SSL cert)
+# ─────────────────────────────────────────────────────────────────
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ─────────────────────────────────────────────────────────────────
+# 2. REDIRECT .php URLs TO CLEAN URLS (301 permanent)
+# ─────────────────────────────────────────────────────────────────
 RewriteCond %{THE_REQUEST} \.php[\s?/] [NC]
 RewriteRule ^(.+)\.php$ /$1 [R=301,L,NC]
 
-# Serve clean URLs from .php files
+# ─────────────────────────────────────────────────────────────────
+# 3. SERVE CLEAN URLS FROM .php FILES
+# ─────────────────────────────────────────────────────────────────
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# ─────────────────────────────────────────────────────────────────
+# 4. DISABLE DIRECTORY LISTING
+# ─────────────────────────────────────────────────────────────────
+Options -Indexes
+
+# ─────────────────────────────────────────────────────────────────
+# 5. BLOCK DIRECT ACCESS TO SENSITIVE FILES
+# ─────────────────────────────────────────────────────────────────
+<FilesMatch "\.(env|log|sh|py|csv|json|gitignore|htpasswd|bak|sql|swp|git)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block access to includes/ directory
+<IfModule mod_authz_core.c>
+    <DirectoryMatch "^.*/includes/">
+        Require all denied
+    </DirectoryMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <DirectoryMatch "^.*/includes/">
+        Order allow,deny
+        Deny from all
+    </DirectoryMatch>
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────────
+# 6. HTTP SECURITY HEADERS
+# ─────────────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Prevent MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Enable XSS filter in older browsers
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Control referrer information
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Restrict browser features
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+
+    # Content Security Policy
+    # Allows: self, PayPal SDK, Google Fonts, Amazon images, inline styles/scripts (needed for existing site)
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.paypal.com https://www.paypalobjects.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.amazon.com https://*.ssl-images-amazon.com https://www.paypalobjects.com; frame-src https://www.paypal.com https://www.google.com; connect-src 'self' https://www.paypal.com; object-src 'none'; base-uri 'self';"
+
+    # Strict Transport Security (enable after SSL is confirmed working)
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Remove server signature header
+    Header always unset X-Powered-By
+    Header unset Server
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────────
+# 7. PROTECT DEVELOPMENT FILES (never deploy these, but belt-and-braces)
+# ─────────────────────────────────────────────────────────────────
+<FilesMatch "^(update_evolution|clean_urls|fix_paths)\.(py|sh)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ─────────────────────────────────────────────────────────────────
+# 8. SET SECURE COOKIE DEFAULTS VIA HEADER (belt-and-braces for PHP session)
+# ─────────────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always edit Set-Cookie ^(.*)$ "$1; SameSite=Strict; HttpOnly"
+</IfModule>

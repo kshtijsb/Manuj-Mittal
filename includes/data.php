@@ -1,4 +1,5 @@
 <?php
+if (!defined('APP_ROOT')) { http_response_code(403); die('Direct access forbidden.'); }
 // The Data Brain: Centralized content management
 $author_name = "Manuj Mittal";
 $developer_name = "Kshitij Bhilare";

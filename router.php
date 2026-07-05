@@ -1,4 +1,5 @@
 <?php
+defined('APP_ROOT') || define('APP_ROOT', __DIR__);
 // router.php
 $uri = $_SERVER["REQUEST_URI"];
 $path = parse_url($uri, PHP_URL_PATH);

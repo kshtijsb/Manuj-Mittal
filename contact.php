@@ -1,4 +1,5 @@
 <?php
+defined('APP_ROOT') || define('APP_ROOT', __DIR__);
 require_once 'includes/data.php';
 $page_title = "Contact | Manuj Mittal";
 include 'components/header.php';
@@ -1182,8 +1183,9 @@ include 'components/header.php';
                         style="display: flex; flex-direction: column; gap: 2rem;">
                         <input type="hidden" name="access_key" value="768f4eff-35e7-4e1a-b6ec-d84d0862a4a0">
                         <input type="hidden" name="subject" value="New Inquiry from Contact Page">
-                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_captcha" value="true">
                         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                        <?php echo csrf_input(); ?>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
                             <div class="input-group">
@@ -1243,7 +1245,7 @@ include 'components/header.php';
                     <form id="sch-booking-form" action="https://api.web3forms.com/submit" method="POST"
                         style="display:flex;flex-direction:column;gap:1.5rem;">
                         <input type="hidden" name="access_key" value="768f4eff-35e7-4e1a-b6ec-d84d0862a4a0">
-                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_captcha" value="true">
                         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                         <input type="hidden" name="subject" id="sch-form-subject" value="New Meeting Booking">
                         <input type="hidden" name="meeting_date" id="sch-form-date">
