@@ -409,12 +409,12 @@ $status = $_GET['status'] ?? null;
                     <div class="timeline-img">
                         <div class="timeline-marquee">
                             <div class="timeline-marquee-track">
-                                <img src="assets/Early%20life%20and%20family/0_Final1.jpg" alt="Early Life">
-                                <img src="assets/Early%20life%20and%20family/0_Final2.JPG" alt="Early Life">
-                                <img src="assets/Early%20life%20and%20family/0_Final3.JPG" alt="Early Life">
-                                <img src="assets/Early%20life%20and%20family/0_Final4.JPG" alt="Early Life">
-                                <img src="assets/Early%20life%20and%20family/0_Final5.jpg" alt="Early Life">
-                                <img src="assets/Early%20life%20and%20family/0_Final6.jpg" alt="Early Life">
+                                <img src="assets/Early life and family/0_Final1.jpg" alt="Early Life">
+                                <img src="assets/Early life and family/0_Final2.JPG" alt="Early Life">
+                                <img src="assets/Early life and family/0_Final3.JPG" alt="Early Life">
+                                <img src="assets/Early life and family/0_Final4.JPG" alt="Early Life">
+                                <img src="assets/Early life and family/0_Final5.jpg" alt="Early Life">
+                                <img src="assets/Early life and family/0_Final6.jpg" alt="Early Life">
                             </div>
                         </div>
                     </div>
@@ -447,12 +447,12 @@ $status = $_GET['status'] ?? null;
                     <div class="timeline-img">
                         <div class="timeline-marquee">
                             <div class="timeline-marquee-track">
-                                <img src="assets/Education%20in%20India/0_Final1.jpg" alt="Education">
-                                <img src="assets/Education%20in%20India/0_Final2.JPG" alt="Education">
-                                <img src="assets/Education%20in%20India/0_Final3.JPG" alt="Education">
-                                <img src="assets/Education%20in%20India/0_Final4.jpeg" alt="Education">
-                                <img src="assets/Education%20in%20India/0_Final5.jpg" alt="Education">
-                                <img src="assets/Education%20in%20India/0_Final6.JPG" alt="Education">
+                                <img src="assets/Education in India/0_Final1.jpg" alt="Education">
+                                <img src="assets/Education in India/0_Final2.JPG" alt="Education">
+                                <img src="assets/Education in India/0_Final3.JPG" alt="Education">
+                                <img src="assets/Education in India/0_Final4.jpeg" alt="Education">
+                                <img src="assets/Education in India/0_Final5.jpg" alt="Education">
+                                <img src="assets/Education in India/0_Final6.JPG" alt="Education">
                             </div>
                         </div>
                     </div>
@@ -475,11 +475,11 @@ $status = $_GET['status'] ?? null;
                     <div class="timeline-img">
                         <div class="timeline-marquee">
                             <div class="timeline-marquee-track">
-                                <img src="assets/Professional%20Journey%20%20India/0_Final1.PNG" alt="Professional">
-                                <img src="assets/Professional%20Journey%20%20India/0_Final2.jpg" alt="Professional">
-                                <img src="assets/Professional%20Journey%20%20India/0_Final3.PNG" alt="Professional">
-                                <img src="assets/Professional%20Journey%20%20India/0_Final4.jpeg" alt="Professional">
-                                <img src="assets/Professional%20Journey%20%20India/0_Final5.jpg" alt="Professional">
+                                <img src="assets/Professional Journey  India/0_Final1.PNG" alt="Professional">
+                                <img src="assets/Professional Journey  India/0_Final2.jpg" alt="Professional">
+                                <img src="assets/Professional Journey  India/0_Final3.PNG" alt="Professional">
+                                <img src="assets/Professional Journey  India/0_Final4.jpeg" alt="Professional">
+                                <img src="assets/Professional Journey  India/0_Final5.jpg" alt="Professional">
                             </div>
                         </div>
                     </div>
@@ -501,14 +501,14 @@ $status = $_GET['status'] ?? null;
                     <div class="timeline-img">
                         <div class="timeline-marquee">
                             <div class="timeline-marquee-track">
-                                <img src="assets/Rise%20in%20Rotaract/0_Final1.jpg" alt="Rotaract">
-                                <img src="assets/Rise%20in%20Rotaract/0_Final2.JPG" alt="Rotaract">
-                                <img src="assets/Rise%20in%20Rotaract/0_FInal3.jpg" alt="Rotaract">
-                                <img src="assets/Rise%20in%20Rotaract/0_Final4.JPG" alt="Rotaract">
-                                <img src="assets/Rise%20in%20Rotaract/0_Final5.JPG" alt="Rotaract">
-                                <img src="assets/Rise%20in%20Rotaract/0_Final6.JPG" alt="Rotaract">
-                                <img src="assets/Rise%20in%20Rotaract/0_Final7.jpg" alt="Rotaract">
-                                <img src="assets/Rise%20in%20Rotaract/0_Final8.jpg" alt="Rotaract">
+                                <img src="assets/Rise in Rotaract/0_Final1.jpg" alt="Rotaract">
+                                <img src="assets/Rise in Rotaract/0_Final2.JPG" alt="Rotaract">
+                                <img src="assets/Rise in Rotaract/0_FInal3.jpg" alt="Rotaract">
+                                <img src="assets/Rise in Rotaract/0_Final4.JPG" alt="Rotaract">
+                                <img src="assets/Rise in Rotaract/0_Final5.JPG" alt="Rotaract">
+                                <img src="assets/Rise in Rotaract/0_Final6.JPG" alt="Rotaract">
+                                <img src="assets/Rise in Rotaract/0_Final7.jpg" alt="Rotaract">
+                                <img src="assets/Rise in Rotaract/0_Final8.jpg" alt="Rotaract">
                             </div>
                         </div>
                     </div>
@@ -530,12 +530,12 @@ $status = $_GET['status'] ?? null;
                     <div class="timeline-img">
                         <div class="timeline-marquee">
                             <div class="timeline-marquee-track">
-                                <img src="assets/Education%20in%20the%20US/0_Final1.jpg" alt="Education US">
-                                <img src="assets/Education%20in%20the%20US/0_Final2.jpg" alt="Education US">
-                                <img src="assets/Education%20in%20the%20US/0_Final3.jpg" alt="Education US">
-                                <img src="assets/Education%20in%20the%20US/0_Final4.jpg" alt="Education US">
-                                <img src="assets/Education%20in%20the%20US/0_Final5.JPG" alt="Education US">
-                                <img src="assets/Education%20in%20the%20US/0_Final6.jpg" alt="Education US">
+                                <img src="assets/Education in the US/0_Final1.jpg" alt="Education US">
+                                <img src="assets/Education in the US/0_Final2.jpg" alt="Education US">
+                                <img src="assets/Education in the US/0_Final3.jpg" alt="Education US">
+                                <img src="assets/Education in the US/0_Final4.jpg" alt="Education US">
+                                <img src="assets/Education in the US/0_Final5.JPG" alt="Education US">
+                                <img src="assets/Education in the US/0_Final6.jpg" alt="Education US">
                             </div>
                         </div>
                     </div>
@@ -558,12 +558,12 @@ $status = $_GET['status'] ?? null;
                     <div class="timeline-img">
                         <div class="timeline-marquee">
                             <div class="timeline-marquee-track">
-                                <img src="assets/Rise%20in%20Rotary/0_Final1.JPG" alt="Rotary">
-                                <img src="assets/Rise%20in%20Rotary/0_Final2.JPG" alt="Rotary">
-                                <img src="assets/Rise%20in%20Rotary/0_Final3.JPG" alt="Rotary">
-                                <img src="assets/Rise%20in%20Rotary/0_Final4%20-%20Edited.jpg" alt="Rotary">
-                                <img src="assets/Rise%20in%20Rotary/0_Final5.JPG" alt="Rotary">
-                                <img src="assets/Rise%20in%20Rotary/0_Final6.JPG" alt="Rotary">
+                                <img src="assets/Rise in Rotary/0_Final1.JPG" alt="Rotary">
+                                <img src="assets/Rise in Rotary/0_Final2.JPG" alt="Rotary">
+                                <img src="assets/Rise in Rotary/0_Final3.JPG" alt="Rotary">
+                                <img src="assets/Rise in Rotary/0_Final4 - Edited.jpg" alt="Rotary">
+                                <img src="assets/Rise in Rotary/0_Final5.JPG" alt="Rotary">
+                                <img src="assets/Rise in Rotary/0_Final6.JPG" alt="Rotary">
                             </div>
                         </div>
                     </div>
@@ -586,11 +586,11 @@ $status = $_GET['status'] ?? null;
                     <div class="timeline-img">
                         <div class="timeline-marquee">
                             <div class="timeline-marquee-track">
-                                <img src="assets/Professional%20Journey%20in%20the%20US/0_Final2.jpg"
+                                <img src="assets/Professional Journey in the US/0_Final2.jpg"
                                     alt="Professional US">
-                                <img src="assets/Professional%20Journey%20in%20the%20US/0_Final3.jpg"
+                                <img src="assets/Professional Journey in the US/0_Final3.jpg"
                                     alt="Professional US">
-                                <img src="assets/Professional%20Journey%20in%20the%20US/0_Final5.jpg"
+                                <img src="assets/Professional Journey in the US/0_Final5.jpg"
                                     alt="Professional US">
                             </div>
                         </div>
@@ -607,19 +607,19 @@ $status = $_GET['status'] ?? null;
                 </div>
             </div>
 
-            <!-- Milestone 8: Vision | Awards & Recognition -->
+            <!-- Milestone 8: Vision | Awards &amp; Recognition.-->
             <div class="timeline-card" style="--theme-color: #C41E3A;">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
                     <div class="timeline-img">
                         <div class="timeline-marquee">
                             <div class="timeline-marquee-track">
-                                <img src="assets/Vision%20%7C%20Awards%20%26%20Recognition./0_Final1.jpg" alt="Awards">
-                                <img src="assets/Vision%20%7C%20Awards%20%26%20Recognition./0_Final2.jpg" alt="Awards">
-                                <img src="assets/Vision%20%7C%20Awards%20%26%20Recognition./0_Final4.jpg" alt="Awards">
-                                <img src="assets/Vision%20%7C%20Awards%20%26%20Recognition./0_Final6.JPG" alt="Awards">
-                                <img src="assets/Vision%20%7C%20Awards%20%26%20Recognition./0_Final7.JPG" alt="Awards">
-                                <img src="assets/Vision%20%7C%20Awards%20%26%20Recognition./0_Final8.jpg" alt="Awards">
+                                <img src="assets/Vision | Awards &amp; Recognition./0_Final1.jpg" alt="Awards">
+                                <img src="assets/Vision | Awards &amp; Recognition./0_Final2.jpg" alt="Awards">
+                                <img src="assets/Vision | Awards &amp; Recognition./0_Final4.jpg" alt="Awards">
+                                <img src="assets/Vision | Awards &amp; Recognition./0_Final6.JPG" alt="Awards">
+                                <img src="assets/Vision | Awards &amp; Recognition./0_Final7.JPG" alt="Awards">
+                                <img src="assets/Vision | Awards &amp; Recognition./0_Final8.jpg" alt="Awards">
                             </div>
                         </div>
                     </div>
