@@ -1,4 +1,5 @@
-<?php 
+<?php
+defined('APP_ROOT') || define('APP_ROOT', __DIR__);
 require_once 'includes/data.php'; 
 $page_title = "The Inkwell | Manuj Mittal";
 include 'components/header.php'; 
