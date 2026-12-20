@@ -95,7 +95,7 @@ $order_id = $_GET['orderID'] ?? 'MNJ-' . strtoupper(bin2hex(random_bytes(4)));
 <main class="thankyou-section container">
     <div class="success-card reveal">
         <div class="success-icon">✓</div>
-        <div class="order-number">Order #<?php echo $order_id; ?></div>
+        <div class="order-number">Order #<?php echo htmlspecialchars($order_id, ENT_QUOTES, 'UTF-8'); ?></div>
         <h1 class="thankyou-title">Your journey begins.</h1>
         <p class="thankyou-msg">Thank you for your purchase. A confirmation email has been sent to your inbox. You can access your digital editions below.</p>
 
