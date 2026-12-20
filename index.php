@@ -504,7 +504,7 @@ $status = isset($_GET['status']) ? htmlspecialchars($_GET['status'], ENT_QUOTES,
                             <div class="timeline-marquee-track">
                                 <img src="assets/Rise in Rotaract/0_Final1.jpg" alt="Rotaract">
                                 <img src="assets/Rise in Rotaract/0_Final2.JPG" alt="Rotaract">
-                                <img src="assets/Rise in Rotaract/0_FInal3.jpg" alt="Rotaract">
+                                <img src="assets/Rise in Rotaract/0_Final3.JPG" alt="Rotaract">
                                 <img src="assets/Rise in Rotaract/0_Final4.JPG" alt="Rotaract">
                                 <img src="assets/Rise in Rotaract/0_Final5.JPG" alt="Rotaract">
                                 <img src="assets/Rise in Rotaract/0_Final6.JPG" alt="Rotaract">

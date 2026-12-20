@@ -467,7 +467,7 @@ include 'components/header.php';
                     <img src="assets/Rise in Rotaract/0_Final2.JPG" alt="Rotaract" loading="lazy">
                     <div class="gallery-item-overlay"><span>Rise in Rotaract</span></div>
                 </div>                <div class="gallery-item" data-category="rotaract" data-caption="Rise in Rotaract">
-                    <img src="assets/Rise in Rotaract/0_FInal3.jpg" alt="Rotaract" loading="lazy">
+                    <img src="assets/Rise in Rotaract/0_Final3.JPG" alt="Rotaract" loading="lazy">
                     <div class="gallery-item-overlay"><span>Rise in Rotaract</span></div>
                 </div>                <div class="gallery-item" data-category="rotaract" data-caption="Rise in Rotaract">
                     <img src="assets/Rise in Rotaract/0_Final4.JPG" alt="Rotaract" loading="lazy">
@@ -540,7 +540,7 @@ include 'components/header.php';
                     </div>
                 </div>
                 <div class="mobile-deck-slide" data-category="rotaract" data-caption="Rise in Rotaract">
-                    <img src="assets/Rise in Rotaract/0_FInal3.jpg" alt="Rise in Rotaract" loading="lazy">
+                    <img src="assets/Rise in Rotaract/0_Final3.JPG" alt="Rise in Rotaract" loading="lazy">
                     <div class="mobile-deck-info">
                         <span class="mobile-deck-category">Rise in Rotaract</span>
                         <span class="mobile-deck-counter"></span>
