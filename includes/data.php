@@ -27,8 +27,7 @@ $books = [
         "title" => "FLIP THE SCRIPT",
         "cover_title" => "CHAPTER",
         "tag" => "Upcoming Release",
-        "meta" => "Scheduled launch in September 2026",
-        "desc" => "Scheduled launch in <br>September 2026.",
+        "desc" => "",
         "status" => "coming-soon"
     ]
 ];
