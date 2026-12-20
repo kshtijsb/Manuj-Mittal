@@ -2,11 +2,10 @@
 *.env
 *.log
 *.csv
+*.bak
+*.py
 /data/
 /vendor/
 .DS_Store
 Thumbs.db
-fix_paths.py
-update_evolution.py
-clean_urls.py
 .env.example
