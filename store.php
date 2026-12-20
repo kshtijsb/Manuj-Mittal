@@ -374,7 +374,7 @@ include 'components/header.php';
                 <div class="product-info">
                     <div class="product-meta"><?php echo $book['tag']; ?></div>
                     <h2><?php echo $book['title']; ?></h2>
-                    <p class="product-desc"><?php echo $book['desc']; ?></p>
+                    <?php if (!empty($book['desc'])): ?><p class="product-desc"><?php echo $book['desc']; ?></p><?php endif; ?>
                     <div class="buy-action">
                         <?php if ($book['status'] === 'available' && isset($book['formats'])): ?>
                             <div class="format-selection">
