@@ -7,8 +7,9 @@ WORKDIR /var/www/html
 # Copy all project files to the container
 COPY . .
 
-# Enable Apache mod_rewrite (for clean URLs if needed)
-RUN a2enmod rewrite
+# Enable Apache modules: rewrite (clean URLs, HTTPS redirect) and headers
+# (security headers in .htaccess are ignored without it)
+RUN a2enmod rewrite headers
 
 # Configure Apache to listen on the port Render provides
 RUN sed -i 's/80/${PORT}/g' /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf

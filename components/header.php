@@ -38,17 +38,6 @@ require_once __DIR__ . '/../includes/security.php';
     <meta property="twitter:description" content="Explore the legacy of Manuj Mittal – Published Author, Doctorate Researcher, Financial Services Provider, and Global Community Leader.">
     <meta property="twitter:image" content="https://manujmittal.com/assets/author_main_web.jpg">
 
-    <!-- Google Analytics 4 (Placeholder) -->
-    <!-- TODO: Replace 'G-XXXXXXXXXX' with your actual GA4 Measurement ID -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23000000'/%3E%3Ctext x='50%25' y='65%25' font-family='Cormorant Garamond, Georgia, serif' font-size='52' font-weight='bold' fill='%23c5a059' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
@@ -61,9 +50,9 @@ require_once __DIR__ . '/../includes/security.php';
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <!-- SplitType -->
-    <script src="https://unpkg.com/split-type"></script>
+    <script src="https://unpkg.com/split-type@0.3.4"></script>
     <!-- Swup (Page Transitions) -->
-    <script src="https://unpkg.com/swup@4"></script>
+    <script src="https://unpkg.com/swup@4.10.0"></script>
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
 
 
