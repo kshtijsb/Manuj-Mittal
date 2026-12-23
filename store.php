@@ -377,7 +377,7 @@ include 'components/header.php';
                                 COMING SOON</div>
                         </div>
                     <?php else: ?>
-                        <img src="<?php echo $book['image']; ?>" alt="<?php echo htmlspecialchars($book['image_alt'] ?? $book['title'], ENT_QUOTES); ?>" class="book-art<?php echo $book['status'] === 'coming-soon' ? ' book-art--mockup' : ''; ?>">
+                        <img src="<?php echo $book['image']; ?>" alt="<?php echo htmlspecialchars($book['image_alt'] ?? $book['title'], ENT_QUOTES); ?>" class="book-art<?php echo !empty($book['image_mockup']) ? ' book-art--mockup' : ''; ?>">
                     <?php endif; ?>
                 </div>
                 <div class="product-info">

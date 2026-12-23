@@ -26,11 +26,17 @@ $books = [
         "id" => "flip-the-script",
         "title" => "FLIP THE SCRIPT",
         "cover_title" => "CHAPTER",
-        "tag" => "Upcoming Release",
+        "tag" => "New Release",
+        "amazon_url" => "https://www.amazon.com/dp/B0HJLDGKJ6",
+        "formats" => [
+            "paperback" => ["price" => "14.50", "label" => "Classic Paperback Edition", "url" => "https://a.co/d/03Dy3ncS"],
+            "amazon Kindle" => ["price" => "5.23", "label" => "Digital Edition for Kindle", "url" => "https://www.amazon.com/dp/B0HJLDGKJ6"]
+        ],
         "desc" => "",
         "image" => "assets/educational-luminaries.jpg",
         "image_alt" => "Cover of Educational Luminaries: Flipping the Script for Learners of Today and Tomorrow",
-        "status" => "coming-soon"
+        "image_mockup" => true,
+        "status" => "available"
     ]
 ];
 ?>
