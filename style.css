@@ -1668,6 +1668,12 @@ nav {
                 box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             }
 
+            /* Author photo: same 5:8 shape as the book cover, so both cards match */
+            .minimal-img:not(.minimal-book-cover) {
+                aspect-ratio: 5 / 8;
+                object-position: center top;
+            }
+
             .minimal-book-cover {
                 aspect-ratio: auto !important;
                 object-fit: contain !important;
