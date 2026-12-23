@@ -39,4 +39,40 @@ $books = [
         "status" => "available"
     ]
 ];
+
+// Articles — newest first. Each article gets its own page at article?slug=<slug>.
+// "body" is a list of paragraphs (plain text). Optional "image" is a path under assets/.
+// SAMPLE ENTRIES: replace these with the author's real articles.
+$articles = [
+    [
+        "slug" => "sample-article-one",
+        "title" => "Sample article title — the author's first article goes here",
+        "category" => "Leadership",
+        "date" => "Date",
+        "read_time" => "5 min read",
+        "excerpt" => "A one- or two-sentence summary of the article appears here, so readers can see what it is about before opening it.",
+        "body" => [
+            "The full text of the article goes here, one paragraph per entry.",
+            "Each paragraph is shown with comfortable spacing for reading, in the same style as the biography page."
+        ]
+    ],
+    [
+        "slug" => "sample-article-two",
+        "title" => "Sample article title — second article",
+        "category" => "Education",
+        "date" => "Date",
+        "read_time" => "4 min read",
+        "excerpt" => "A short summary of the second article.",
+        "body" => ["The full text of the second article goes here."]
+    ],
+    [
+        "slug" => "sample-article-three",
+        "title" => "Sample article title — third article",
+        "category" => "Youth development",
+        "date" => "Date",
+        "read_time" => "6 min read",
+        "excerpt" => "A short summary of the third article.",
+        "body" => ["The full text of the third article goes here."]
+    ]
+];
 ?>
