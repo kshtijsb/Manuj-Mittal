@@ -1049,7 +1049,7 @@ include 'components/header.php';
             <!-- Left: Host info + meeting types -->
             <aside class="host-panel">
                 <img src="assets/author meeting.jpg" class="host-avatar" alt="Manuj Mittal" style="object-fit: cover;">
-                <div class="host-name">Manuj Mittal (MJ)</div>
+                <div class="host-name">Manuj (MJ) Mittal</div>
                 <div class="host-title">Doctorate Researcher · <br>Community Builder</div>
 
                 <div class="meeting-meta">

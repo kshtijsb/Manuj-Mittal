@@ -115,7 +115,7 @@ $status = isset($_GET['status']) ? htmlspecialchars($_GET['status'], ENT_QUOTES,
                                     NARRATIVE</div>
                                 <p
                                     style="font-size: 0.85rem; font-family: var(--font-sans); line-height: 1.6; color: #555; margin-bottom: 1.5rem;">
-                                    Manuj Mittal (MJ) is a writer and youth leader dedicated to advancing youth
+                                    Manuj (MJ) Mittal is a writer and youth leader dedicated to advancing youth
                                     development through modern management thinking. He distills complex challenges into
                                     thought-provoking conversations.</p>
                                 <a href="biography"
@@ -127,7 +127,7 @@ $status = isset($_GET['status']) ? htmlspecialchars($_GET['status'], ENT_QUOTES,
 
                     <h2
                         style="font-size: clamp(1.5rem, 3vw, 2.2rem); font-family: 'Times New Roman', Times, serif; font-weight: bold; color: #000000; margin-bottom: 0; line-height: 1.1; text-transform: uppercase;">
-                        Manuj Mittal (MJ)
+                        Manuj (MJ) Mittal
                     </h2>
 
 
@@ -273,7 +273,7 @@ $status = isset($_GET['status']) ? htmlspecialchars($_GET['status'], ENT_QUOTES,
                     style="font-family: 'Times New Roman', Times, serif; font-weight: bold; color: #000; font-size: 2.0rem !important; margin-bottom: 0.5rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-transform: uppercase;">
                     THE AUTHOR</div>
                 <img src="assets/author_main_web.jpg" alt="Manuj Mittal" class="minimal-img">
-                <h2 class="minimal-name">Manuj Mittal (MJ)</h2>
+                <h2 class="minimal-name">Manuj (MJ) Mittal</h2>
                 <a href="biography" class="btn-minimal-tactile">Read Bio</a>
             </div>
         </div>
