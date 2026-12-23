@@ -56,15 +56,23 @@ require_once __DIR__ . '/../includes/security.php';
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
 
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZQ6GY4RMZ"></script>
+    <!-- Google tag (gtag.js) with Consent Mode: analytics cookies stay off
+         until the visitor clicks Accept on the cookie banner (footer.php). -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      var mmConsent = null;
+      try { mmConsent = localStorage.getItem('cookieConsent'); } catch (e) {}
+      gtag('consent', 'default', {
+        analytics_storage: mmConsent === 'accepted' ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
       gtag('js', new Date());
-
       gtag('config', 'G-JZQ6GY4RMZ');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZQ6GY4RMZ"></script>
 </head>
 
 <body>

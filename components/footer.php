@@ -1094,8 +1094,8 @@
 
 <div id="cookie-banner">
     <div class="cookie-text">
-        We use cookies to enhance your browsing experience and analyze site traffic.<br>
-        By continuing to use our site, you agree to our <a href="cookies">Cookie Policy</a>.
+        We'd like to use analytics cookies to understand how visitors use this site.<br>
+        You can accept or decline. See our <a href="cookies">Cookie Policy</a>.
     </div>
     <div class="cookie-buttons">
         <button class="btn-decline" id="btn-decline">Decline</button>
@@ -1109,14 +1109,44 @@
             document.getElementById('cookie-banner').style.display = 'flex';
         }
 
+        function setAnalytics(allowed) {
+            if (typeof gtag === 'function') {
+                gtag('consent', 'update', { analytics_storage: allowed ? 'granted' : 'denied' });
+            }
+            if (!allowed) {
+                // Remove any Google Analytics cookies set before the visitor declined
+                document.cookie.split(';').forEach(function (c) {
+                    var name = c.split('=')[0].trim();
+                    if (name.indexOf('_ga') === 0) {
+                        var host = location.hostname, parts = host.split('.');
+                        var domains = ['', host, '.' + host];
+                        if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+                        domains.forEach(function (d) {
+                            document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+                        });
+                    }
+                });
+            }
+        }
+
         document.getElementById('btn-accept').addEventListener('click', function () {
             localStorage.setItem('cookieConsent', 'accepted');
+            setAnalytics(true);
             document.getElementById('cookie-banner').style.display = 'none';
         });
 
         document.getElementById('btn-decline').addEventListener('click', function () {
             localStorage.setItem('cookieConsent', 'declined');
+            setAnalytics(false);
             document.getElementById('cookie-banner').style.display = 'none';
+        });
+
+        // "Cookie settings" links (e.g. on the Cookie Policy page) reopen the banner
+        document.querySelectorAll('[data-cookie-settings]').forEach(function (el) {
+            el.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.getElementById('cookie-banner').style.display = 'flex';
+            });
         });
     });
 </script>

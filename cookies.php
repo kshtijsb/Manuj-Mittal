@@ -18,12 +18,21 @@ include 'components/header.php';
 
     <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-top: 2rem; margin-bottom: 1rem;">2. How We Use Cookies</h3>
     <p style="color: var(--text); line-height: 1.8; margin-bottom: 1.5rem;">
-        We use essential cookies to ensure the basic functionality of our website and to improve your browsing experience. We may also use analytics cookies to understand how visitors interact with our site.
+        <strong>Essential cookies</strong> are always on. We use one session cookie (<code>PHPSESSID</code>) to keep our contact form secure. It is deleted when you close your browser.
+    </p>
+    <p style="color: var(--text); line-height: 1.8; margin-bottom: 1.5rem;">
+        <strong>Analytics cookies</strong> are only used if you click <em>Accept</em> on our cookie banner. We use Google Analytics (cookies named <code>_ga</code> and <code>_ga_&hellip;</code>, kept for up to two years) to understand how visitors use the site, such as which pages are read most. We do not use advertising cookies.
     </p>
 
     <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-top: 2rem; margin-bottom: 1rem;">3. Managing Cookies</h3>
     <p style="color: var(--text); line-height: 1.8; margin-bottom: 1.5rem;">
-        You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our website.
+        If you click <em>Decline</em>, no analytics cookies are set, and any set earlier are removed. You can change your choice at any time:
+    </p>
+    <p style="margin-bottom: 1.5rem;">
+        <a href="#" data-cookie-settings style="display: inline-block; background: #000; color: #fff; padding: 0.9rem 1.8rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none;">Cookie settings</a>
+    </p>
+    <p style="color: var(--text); line-height: 1.8; margin-bottom: 1.5rem;">
+        You can also set your browser to refuse or delete cookies. Blocking essential cookies may stop the contact form from working.
     </p>
 </main>
 
