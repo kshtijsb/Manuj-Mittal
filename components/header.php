@@ -70,7 +70,33 @@ require_once __DIR__ . '/../includes/security.php';
         ad_personalization: 'denied'
       });
       gtag('js', new Date());
-      gtag('config', 'G-JZQ6GY4RMZ');
+      // Pass the real address: the script below changes what the address bar shows
+      gtag('config', 'G-JZQ6GY4RMZ', { page_location: location.href });
+    </script>
+    <script>
+      // Show only the domain in the address bar on every page.
+      // The real page is kept in the history entry's state, so refresh and
+      // Back/Forward reopen the right page instead of the home page.
+      (function () {
+        if (!window.history || !history.replaceState) return;
+        var real = location.pathname + location.search + location.hash;
+        var state = history.state || {};
+        if (location.pathname === '/' && !location.search && state.mmRealPath && state.mmRealPath !== '/') {
+          // Refresh, or Back/Forward to a page shown as "/": open the real page
+          document.documentElement.style.visibility = 'hidden';
+          location.replace(state.mmRealPath);
+          return;
+        }
+        if (real === '/') return;
+        function hideAddress() {
+          var st = history.state || {};
+          st.mmRealPath = real;
+          history.replaceState(st, '', '/');
+        }
+        // Keep #section links working: let the browser jump to the section first
+        if (location.hash) window.addEventListener('load', function () { setTimeout(hideAddress, 300); });
+        else hideAddress();
+      })();
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZQ6GY4RMZ"></script>
 </head>
