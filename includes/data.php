@@ -28,6 +28,8 @@ $books = [
         "cover_title" => "CHAPTER",
         "tag" => "Upcoming Release",
         "desc" => "",
+        "image" => "assets/educational-luminaries.jpg",
+        "image_alt" => "Cover of Educational Luminaries: Flipping the Script for Learners of Today and Tomorrow",
         "status" => "coming-soon"
     ]
 ];

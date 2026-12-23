@@ -95,6 +95,15 @@ include 'components/header.php';
         border: 2px solid var(--color-gold);
     }
 
+    /* 3D book mockups already have their own edges and shadow */
+    .book-art--mockup {
+        border: none;
+    }
+
+    .book-spotlight:has(.book-art--mockup) {
+        box-shadow: none;
+    }
+
     .product-info h2 {
         font-size: clamp(1.8rem, 3.5vw, 2.8rem);
         margin-bottom: 1.5rem;
@@ -343,7 +352,7 @@ include 'components/header.php';
         <?php foreach ($books as $book): ?>
             <div class="product-item reveal">
                 <div class="book-spotlight">
-                    <?php if ($book['status'] === 'coming-soon'): ?>
+                    <?php if ($book['status'] === 'coming-soon' && empty($book['image'])): ?>
                         <div
                             style="background: linear-gradient(135deg, #fdfdfd 0%, #e6e6e6 100%); height: 450px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #ccc; border-radius: 5px 15px 15px 5px; position: relative; padding: 2rem; text-align: center; box-sizing: border-box; box-shadow: inset 20px 0 30px rgba(0,0,0,0.08), inset 2px 0 5px rgba(255,255,255,1), 1px 0 0 #eee, 2px 0 0 #e5e5e5, 3px 0 0 #ddd, 4px 0 0 #d5d5d5, 5px 0 0 #ccc, 6px 0 0 #c5c5c5, 20px 20px 40px rgba(0,0,0,0.2);">
 
@@ -368,7 +377,7 @@ include 'components/header.php';
                                 COMING SOON</div>
                         </div>
                     <?php else: ?>
-                        <img src="<?php echo $book['image']; ?>" alt="<?php echo $book['title']; ?>" class="book-art">
+                        <img src="<?php echo $book['image']; ?>" alt="<?php echo htmlspecialchars($book['image_alt'] ?? $book['title'], ENT_QUOTES); ?>" class="book-art<?php echo $book['status'] === 'coming-soon' ? ' book-art--mockup' : ''; ?>">
                     <?php endif; ?>
                 </div>
                 <div class="product-info">
