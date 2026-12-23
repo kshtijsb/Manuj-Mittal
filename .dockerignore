@@ -1,0 +1,17 @@
+# Files the live site doesn't need. Keeping them out of the image means
+# visitors can't download them (the .git folder holds the full history).
+.git
+.gitignore
+.dockerignore
+.DS_Store
+Dockerfile
+render.yaml
+router.php
+composer.json
+composer.lock
+package.json
+package-lock.json
+node_modules
+*.md
+*.bak
+*.py
