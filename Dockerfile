@@ -11,6 +11,10 @@ COPY . .
 # (security headers in .htaccess are ignored without it)
 RUN a2enmod rewrite headers
 
+# Don't reveal the Apache or PHP version in response headers
+RUN sed -i 's/^ServerTokens .*/ServerTokens Prod/; s/^ServerSignature .*/ServerSignature Off/' /etc/apache2/conf-available/security.conf \
+    && printf 'expose_php = Off\n' > /usr/local/etc/php/conf.d/hide-version.ini
+
 # Configure Apache to listen on the port Render provides
 RUN sed -i 's/80/${PORT}/g' /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf
 
