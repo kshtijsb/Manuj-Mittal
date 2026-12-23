@@ -5,7 +5,9 @@ $page_title = "Articles | Manuj Mittal";
 include 'components/header.php';
 
 function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
+function article_date($d) { $t = strtotime($d); return $t ? date('M j, Y', $t) : $d; }
 
+usort($articles, function ($a, $b) { return strcmp($b['date'], $a['date']); });
 $featured = $articles[0] ?? null;
 $rest = array_slice($articles, 1);
 ?>
@@ -158,10 +160,10 @@ $rest = array_slice($articles, 1);
 
     .article-card h3 {
         font-family: 'Times New Roman', Times, serif;
-        font-size: 1.5rem;
-        line-height: 1.25;
+        font-size: 1.4rem;
+        line-height: 1.3;
         color: #000;
-        margin: 1rem 0 0.8rem;
+        margin: 0.9rem 0 0.8rem;
     }
 
     .article-card .article-excerpt { font-size: 0.95rem; flex: 1; }
@@ -179,6 +181,37 @@ $rest = array_slice($articles, 1);
         border-bottom: 1px solid #000;
         align-self: flex-start;
         padding-bottom: 3px;
+    }
+
+    .article-latest {
+        display: inline-block;
+        margin-bottom: 1.2rem;
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        background: #000;
+        color: var(--color-gold);
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        letter-spacing: 2px;
+    }
+
+    .article-date {
+        display: block;
+        margin-top: 0.4rem;
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        color: #777;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
     }
 
     .articles-empty {
@@ -200,40 +233,37 @@ $rest = array_slice($articles, 1);
 </style>
 
 <section class="articles-hero">
-    <p class="articles-eyebrow">Writing</p>
+    <p class="articles-eyebrow">Published work</p>
     <h1>Articles</h1>
-    <p class="articles-intro">Reflections from Manuj Mittal on leadership, education and youth development.</p>
+    <p class="articles-intro">Manuj Mittal on finance, careers and the future of work, as published in news outlets across the U.S.</p>
 </section>
 
 <div class="articles-wrap">
     <?php if (!$featured): ?>
         <p class="articles-empty">New articles are coming soon.</p>
     <?php else: ?>
-        <a class="article-featured reveal" href="article?slug=<?php echo urlencode($featured['slug']); ?>">
+        <a class="article-featured" href="<?php echo e($featured['url']); ?>" target="_blank" rel="noopener">
+            <span class="article-latest">Latest</span>
             <div class="article-meta">
-                <span class="article-category"><?php echo e($featured['category']); ?></span>
-                <span class="sep" aria-hidden="true">·</span>
-                <span><?php echo e($featured['date']); ?></span>
-                <span class="sep" aria-hidden="true">·</span>
-                <span><?php echo e($featured['read_time']); ?></span>
+                <span class="article-category"><?php echo e($featured['publication']); ?></span>
             </div>
+            <span class="article-date"><?php echo e(article_date($featured['date'])); ?></span>
             <h2><?php echo e($featured['title']); ?></h2>
-            <p class="article-excerpt"><?php echo e($featured['excerpt']); ?></p>
-            <span class="article-read">Read article <span aria-hidden="true">&rarr;</span></span>
+            <p class="article-excerpt"><?php echo e($featured['summary']); ?></p>
+            <span class="article-read">Read the article <span aria-hidden="true">&#8599;</span><span class="sr-only"> on <?php echo e($featured['publication']); ?> (opens in a new tab)</span></span>
         </a>
 
         <?php if ($rest): ?>
             <div class="article-grid">
                 <?php foreach ($rest as $a): ?>
-                    <a class="article-card reveal" href="article?slug=<?php echo urlencode($a['slug']); ?>">
+                    <a class="article-card" href="<?php echo e($a['url']); ?>" target="_blank" rel="noopener">
                         <div class="article-meta">
-                            <span class="article-category"><?php echo e($a['category']); ?></span>
-                            <span class="sep" aria-hidden="true">·</span>
-                            <span><?php echo e($a['read_time']); ?></span>
+                            <span class="article-category"><?php echo e($a['publication']); ?></span>
                         </div>
+                        <span class="article-date"><?php echo e(article_date($a['date'])); ?></span>
                         <h3><?php echo e($a['title']); ?></h3>
-                        <p class="article-excerpt"><?php echo e($a['excerpt']); ?></p>
-                        <span class="article-card-link">Read article</span>
+                        <p class="article-excerpt"><?php echo e($a['summary']); ?></p>
+                        <span class="article-card-link">Read article <span aria-hidden="true">&#8599;</span><span class="sr-only"> on <?php echo e($a['publication']); ?> (opens in a new tab)</span></span>
                     </a>
                 <?php endforeach; ?>
             </div>
