@@ -6,15 +6,27 @@ include 'components/header.php';
 
 function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
 function article_date($d) { $t = strtotime($d); return $t ? date('M j, Y', $t) : $d; }
-function article_logo($a) {
-    if (!empty($a['logo']) && is_file(__DIR__ . '/' . $a['logo'])) {
-        return '<img class="pub-logo" src="' . e($a['logo']) . '" alt="" loading="lazy">';
+// The publication's logo and name, for the top of an article card.
+// A wide logo (a wordmark) replaces the written name; a square logo sits
+// beside it; with no logo file, a badge with the initials sits beside it.
+function article_publication($a) {
+    $name = '<span class="article-category">' . e($a['publication']) . '</span>';
+    $file = !empty($a['logo']) ? __DIR__ . '/' . $a['logo'] : '';
+    if ($file && is_file($file)) {
+        $size = @getimagesize($file);
+        $w = $size[0] ?? 1; $h = $size[1] ?? 1;
+        if ($w / $h > 1.6) {
+            // Stacked logos (several short lines) get more height to stay readable
+            $class = $w / $h < 5 ? 'pub-wordmark pub-wordmark--stacked' : 'pub-wordmark';
+            return '<img class="' . $class . '" src="' . e($a['logo']) . '" width="' . $w . '" height="' . $h
+                . '" alt="' . e($a['publication']) . '" loading="lazy">';
+        }
+        return '<img class="pub-logo" src="' . e($a['logo']) . '" alt="" loading="lazy">' . $name;
     }
-    // No logo file yet: show the publication's initials
     $words = preg_split('/[\s&]+/', preg_replace('/^The\s+/i', '', $a['publication']), -1, PREG_SPLIT_NO_EMPTY);
     $initials = '';
     foreach (array_slice($words, 0, 2) as $w) { $initials .= mb_strtoupper(mb_substr($w, 0, 1)); }
-    return '<span class="pub-logo pub-logo--initials" aria-hidden="true">' . e($initials) . '</span>';
+    return '<span class="pub-logo pub-logo--initials" aria-hidden="true">' . e($initials) . '</span>' . $name;
 }
 
 usort($articles, function ($a, $b) { return strcmp($b['date'], $a['date']); });
@@ -154,6 +166,21 @@ $rest = array_slice($articles, 1);
     /* Keep the logo beside the name; a long name wraps next to it */
     .article-meta:has(.pub-logo) { flex-wrap: nowrap; }
     .article-meta:has(.pub-logo) .article-category { min-width: 0; line-height: 1.5; }
+
+    /* Wordmark logos stand in for the written name */
+    .pub-wordmark {
+        display: block;
+        height: 26px;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: left center;
+    }
+
+    .pub-wordmark { margin-bottom: 0.35rem; }
+    .pub-wordmark--stacked { height: 38px; }
+    .article-featured .pub-wordmark { height: 34px; }
+    .article-featured .pub-wordmark--stacked { height: 48px; }
 
     .article-featured .pub-logo {
         width: 48px;
@@ -298,8 +325,7 @@ $rest = array_slice($articles, 1);
         <a class="article-featured" href="<?php echo e($featured['url']); ?>" target="_blank" rel="noopener">
             <span class="article-latest">Latest</span>
             <div class="article-meta">
-                <?php echo article_logo($featured); ?>
-                <span class="article-category"><?php echo e($featured['publication']); ?></span>
+                <?php echo article_publication($featured); ?>
             </div>
             <span class="article-date"><?php echo e(article_date($featured['date'])); ?></span>
             <h2><?php echo e($featured['title']); ?></h2>
@@ -312,8 +338,7 @@ $rest = array_slice($articles, 1);
                 <?php foreach ($rest as $a): ?>
                     <a class="article-card" href="<?php echo e($a['url']); ?>" target="_blank" rel="noopener">
                         <div class="article-meta">
-                            <?php echo article_logo($a); ?>
-                <span class="article-category"><?php echo e($a['publication']); ?></span>
+                            <?php echo article_publication($a); ?>
                         </div>
                         <span class="article-date"><?php echo e(article_date($a['date'])); ?></span>
                         <h3><?php echo e($a['title']); ?></h3>
