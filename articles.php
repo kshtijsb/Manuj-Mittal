@@ -1,7 +1,7 @@
 <?php
 defined('APP_ROOT') || define('APP_ROOT', __DIR__);
 require_once 'includes/data.php';
-$page_title = "Articles | Manuj Mittal";
+$page_title = "Published Articles | Manuj Mittal";
 include 'components/header.php';
 
 function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
@@ -233,9 +233,7 @@ $rest = array_slice($articles, 1);
 </style>
 
 <section class="articles-hero">
-    <p class="articles-eyebrow">Published work</p>
-    <h1>Articles</h1>
-    <p class="articles-intro">Manuj Mittal on finance, careers and the future of work, as published in news outlets across the U.S.</p>
+    <h1>Published Articles</h1>
 </section>
 
 <div class="articles-wrap">
