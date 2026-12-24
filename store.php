@@ -107,6 +107,18 @@ include 'components/header.php';
         box-shadow: none;
     }
 
+    /* Wide mockups (front and back covers side by side) get more room */
+    .book-spotlight:has(.book-art--wide) {
+        max-width: 520px;
+    }
+
+    @media (min-width: 1025px) {
+        .product-item:has(.book-art--wide) {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 5fr);
+            gap: 4rem;
+        }
+    }
+
     .product-info h2 {
         font-size: clamp(1.8rem, 3.5vw, 2.8rem);
         margin-bottom: 1.5rem;
@@ -380,7 +392,7 @@ include 'components/header.php';
                                 COMING SOON</div>
                         </div>
                     <?php else: ?>
-                        <img src="<?php echo $book['image']; ?>" alt="<?php echo htmlspecialchars($book['image_alt'] ?? $book['title'], ENT_QUOTES); ?>" class="book-art<?php echo !empty($book['image_mockup']) ? ' book-art--mockup' : ''; ?>">
+                        <img src="<?php echo $book['image']; ?>" alt="<?php echo htmlspecialchars($book['image_alt'] ?? $book['title'], ENT_QUOTES); ?>" class="book-art<?php echo !empty($book['image_mockup']) ? ' book-art--mockup' : ''; ?><?php echo !empty($book['image_wide']) ? ' book-art--wide' : ''; ?>">
                     <?php endif; ?>
                 </div>
                 <div class="product-info">
