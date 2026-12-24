@@ -1,7 +1,7 @@
 <?php
 defined('APP_ROOT') || define('APP_ROOT', __DIR__);
 require_once 'includes/data.php';
-$page_title = "Articles | Manuj Mittal";
+$page_title = "Published Articles | Manuj Mittal";
 include 'components/header.php';
 
 function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
@@ -51,6 +51,17 @@ $rest = array_slice($articles, 1);
         color: #000;
         margin: 0 0 1rem;
         line-height: 1.1;
+        /* Same underline as the BOOKS page heading */
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        text-decoration-thickness: 3px;
+    }
+
+    @media (max-width: 768px) {
+        .articles-hero h1 {
+            text-underline-offset: 4px;
+            text-decoration-thickness: 2px;
+        }
     }
 
     .articles-hero .articles-intro {
@@ -233,9 +244,7 @@ $rest = array_slice($articles, 1);
 </style>
 
 <section class="articles-hero">
-    <p class="articles-eyebrow">Published work</p>
-    <h1>Articles</h1>
-    <p class="articles-intro">Manuj Mittal on finance, careers and the future of work, as published in news outlets across the U.S.</p>
+    <h1>Published Articles</h1>
 </section>
 
 <div class="articles-wrap">
