@@ -1,7 +1,7 @@
 <?php
 defined('APP_ROOT') || define('APP_ROOT', __DIR__);
 require_once 'includes/data.php';
-$page_title = "The Library Store | Manuj Mittal";
+$page_title = "Books | Manuj Mittal";
 include 'components/header.php';
 ?>
 
@@ -42,6 +42,9 @@ include 'components/header.php';
         color: #000;
         text-transform: none;
         line-height: 1.1;
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        text-decoration-thickness: 3px;
     }
 
     .store-hero p {
@@ -345,7 +348,7 @@ include 'components/header.php';
 
 <main class="container">
     <div class="store-hero">
-        <h1>LIBRARY</h1>
+        <h1>BOOKS</h1>
     </div>
 
     <div class="product-grid">
