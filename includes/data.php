@@ -43,11 +43,13 @@ $books = [
 
 // Published articles. Each card links to the article on the publisher's site.
 // Add new ones anywhere in the list: the page sorts them by date, newest first.
-// "date" is YYYY-MM-DD.
+// "date" is YYYY-MM-DD. "logo" is the publication's logo; until that file
+// exists, the card shows a badge with the publication's initials instead.
 $articles = [
     [
         "date" => "2020-08-09",
         "publication" => "New Orleans CityBusiness",
+        "logo" => "assets/press/new-orleans-citybusiness.png",
         "title" => "Purchasing daycare facilities in 2020",
         "url" => "https://neworleanscitybusiness.com/blog/2020/08/09/purchasing-daycare-facilities-in-2020/",
         "summary" => "Purchasing daycare facilities in 2020 required careful consideration of financial risks, regulations, and pandemic-related challenges."
@@ -55,6 +57,7 @@ $articles = [
     [
         "date" => "2026-08-17",
         "publication" => "Patch",
+        "logo" => "assets/press/patch.png",
         "title" => "How Manuj Mittal is bridging the skill gap between Rochester, NY employers' expectations and university graduates",
         "url" => "https://patch.com/new-york/rochester-ny/classifieds/recommendation/594411/how-manuj-mittal-is-bridging-the-skill-gap-b-w-rochester-ny-employers-expectations-uni-graduates",
         "summary" => "Manuj Mittal connects Rochester employers and university graduates by aligning student skills with workforce expectations."
@@ -62,6 +65,7 @@ $articles = [
     [
         "date" => "2026-08-20",
         "publication" => "Madison Graph",
+        "logo" => "assets/press/madison-graph.png",
         "title" => "How AI Watermarks Could Change Hiring and the Future of Work",
         "url" => "https://madisongraph.com/how-ai-watermarks-could-change-hiring-and-the-future-of-work/",
         "summary" => "AI watermarks may expose generated applications, making demonstrated judgment, experiential learning, and workplace readiness essential."
@@ -69,6 +73,7 @@ $articles = [
     [
         "date" => "2026-08-31",
         "publication" => "Cranberry Journal",
+        "logo" => "assets/press/cranberry-journal.png",
         "title" => "As U.S. Debt Passes \$40 Trillion, Manuj Mittal Warns of a Narrowing Talent Pipeline",
         "url" => "https://cranberryjournal.com/national/debt-40-trillion-talent-pipeline/",
         "summary" => "Rising U.S. debt, restrictive immigration policies, and AI disruption threaten America's future skilled talent pipeline."
@@ -76,6 +81,7 @@ $articles = [
     [
         "date" => "2026-09-09",
         "publication" => "Global Banking & Finance Review",
+        "logo" => "assets/press/global-banking-finance-review.png",
         "title" => "How Manuj Mittal Is Rethinking Career Readiness for Finance and Accounting Graduates",
         "url" => "https://www.globalbankingandfinance.com/how-manuj-mittal-is-rethinking-career-readiness-for-finance-and-accounting-graduates/",
         "summary" => "Mittal urges universities to embed experiential learning, preparing finance and accounting graduates for AI-transformed careers."
@@ -83,6 +89,7 @@ $articles = [
     [
         "date" => "2026-10-03",
         "publication" => "Suite646",
+        "logo" => "assets/press/suite646.png",
         "title" => "New York's Student Housing Problem Is a Career Problem, Too",
         "url" => "https://suite646.com/article.html?s=new-yorks-student-housing-problem-is-a-career-problem-too",
         "summary" => "Student housing shortages create financial and logistical barriers that can limit students' academic and career opportunities."
@@ -90,6 +97,7 @@ $articles = [
     [
         "date" => "2026-10-13",
         "publication" => "Digital Journal",
+        "logo" => "assets/press/digital-journal.png",
         "title" => "America is buying barrels. The bottleneck is refineries.",
         "url" => "https://www.digitaljournal.com/article/america-is-buying-barrels-the-bottleneck-is-refineries/",
         "summary" => "America's oil supply is growing, but limited refinery capacity constrains fuel production, creating economic bottlenecks."
@@ -97,6 +105,7 @@ $articles = [
     [
         "date" => "2026-10-27",
         "publication" => "Benzinga",
+        "logo" => "assets/press/benzinga.png",
         "title" => "Manuj Mittal Says AI Is Not Eliminating Finance and Accounting Jobs. It Is Reshaping Entry-Level Roles.",
         "url" => "https://www.benzinga.com/partner/general/26/10/62620298/manuj-mittal-says-ai-not-eliminating-finance-and-accounting-jobs-it-reshaping-entry-level-roles",
         "summary" => "Manuj Mittal highlights how AI reshapes entry-level finance roles, threatening traditional training pathways and career development."
@@ -104,6 +113,7 @@ $articles = [
     [
         "date" => "2026-11-02",
         "publication" => "The Ritz Herald",
+        "logo" => "assets/press/ritz-herald.png",
         "title" => "Manuj Mittal on the Real Cost of Payment Gateways and What It Means for Small Businesses",
         "url" => "https://ritzherald.com/manuj-mittal-on-the-real-cost-of-payment-gateways-and-what-it-means-for-small-businesses/",
         "summary" => "Manuj Mittal highlights how payment gateway reserves strain small businesses' cash flow, advocating greater financial transparency."
@@ -111,6 +121,7 @@ $articles = [
     [
         "date" => "2026-11-19",
         "publication" => "HackerNoon",
+        "logo" => "assets/press/hackernoon.png",
         "title" => "Manuj Mittal on Why \u{201C}Most Tokens Aren't Securities\u{201D} Leaves Crypto With More Questions Than Answers",
         "url" => "https://hackernoon.com/manuj-mittal-on-why-most-tokens-arent-securities-leaves-crypto-with-more-questions-than-answers",
         "summary" => "Manuj Mittal highlights how regulatory uncertainty, despite cryptocurrency classification reforms, continues undermining investor confidence and institutional adoption."
@@ -118,6 +129,7 @@ $articles = [
     [
         "date" => "2026-12-22",
         "publication" => "The San Francisco Tribune",
+        "logo" => "assets/press/san-francisco-tribune.png",
         "title" => "Manuj Mittal on What Warren Buffett Leaves Behind for Ordinary Investors",
         "url" => "https://thesanfranciscotribune.com/manuj-mittal-on-what-warren-buffett-leaves-behind-for-ordinary-investors/",
         "summary" => "Manuj Mittal explores Warren Buffett's investment legacy, emphasizing patience, financial discipline, informed decisions, and integrity."
