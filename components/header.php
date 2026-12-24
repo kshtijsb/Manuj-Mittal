@@ -162,7 +162,7 @@ require_once __DIR__ . '/../includes/security.php';
                             </svg></a>
                         <ul class="nav-dropdown">
                             <li><a href="store">Library</a></li>
-                            <li><a href="articles">Articles</a></li>
+                            <li><a href="articles">Published Articles</a></li>
                         </ul>
                     </li>
 
