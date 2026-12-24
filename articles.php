@@ -51,6 +51,17 @@ $rest = array_slice($articles, 1);
         color: #000;
         margin: 0 0 1rem;
         line-height: 1.1;
+        /* Same underline as the BOOKS page heading */
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        text-decoration-thickness: 3px;
+    }
+
+    @media (max-width: 768px) {
+        .articles-hero h1 {
+            text-underline-offset: 4px;
+            text-decoration-thickness: 2px;
+        }
     }
 
     .articles-hero .articles-intro {
