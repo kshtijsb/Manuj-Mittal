@@ -42,6 +42,9 @@ include 'components/header.php';
         color: #000;
         text-transform: none;
         line-height: 1.1;
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        text-decoration-thickness: 3px;
     }
 
     .store-hero p {
