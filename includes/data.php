@@ -8,7 +8,7 @@ $books = [
     [
         "id" => "eternal-archive",
         "title" => "PERSONAL <Br>OPERATING SYSTEM<sup style='font-size:0.55em; vertical-align:super; line-height:0;'>&copy;</sup>",
-        "tag" => "Latest Release",
+        "tag" => "Signature Release",
         "meta" => "Philosophical Fiction",
         "price_start" => "$5.23",
         "amazon_url" => "https://www.amazon.com/dp/B0H2RZTJC8",
@@ -26,7 +26,7 @@ $books = [
         "id" => "flip-the-script",
         "title" => "EDUCATIONAL <br>LUMINARIES",
         "cover_title" => "CHAPTER",
-        "tag" => "Signature Release",
+        "tag" => "New Release",
         "amazon_url" => "https://www.amazon.com/dp/B0HJLDGKJ6",
         "formats" => [
             "paperback" => ["price" => "14.50", "label" => "Classic Paperback Edition", "url" => "https://a.co/d/03Dy3ncS"],
