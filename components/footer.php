@@ -688,7 +688,7 @@
 <!-- Books Tray -->
 <div class="about-pillar-tray" id="booksTray" aria-hidden="true">
     <div class="apt-header">
-        <span class="apt-title">Books</span>
+        <span class="apt-title">Library</span>
         <button class="apt-close" id="booksTrayClose" aria-label="Close">&times;</button>
     </div>
     <a href="store" class="apt-link">
@@ -700,7 +700,7 @@
             </svg>
         </div>
         <div class="apt-link-text">
-            <span class="apt-link-label">Library</span>
+            <span class="apt-link-label">Books</span>
         </div>
         <svg class="apt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="9 18 15 12 9 6"></polyline>
@@ -717,7 +717,7 @@
             </svg>
         </div>
         <div class="apt-link-text">
-            <span class="apt-link-label">Articles</span>
+            <span class="apt-link-label">Published Articles</span>
         </div>
         <svg class="apt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="9 18 15 12 9 6"></polyline>
@@ -991,7 +991,7 @@
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
         </svg>
-        <span>Books</span>
+        <span>Library</span>
     </button>
     <a href="contact" class="mobile-nav-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
