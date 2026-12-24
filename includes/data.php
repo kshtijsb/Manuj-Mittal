@@ -26,7 +26,7 @@ $books = [
         "id" => "flip-the-script",
         "title" => "EDUCATIONAL <br>LUMINARIES",
         "cover_title" => "CHAPTER",
-        "tag" => "New Release",
+        "tag" => "Signature Release",
         "amazon_url" => "https://www.amazon.com/dp/B0HJLDGKJ6",
         "formats" => [
             "paperback" => ["price" => "14.50", "label" => "Classic Paperback Edition", "url" => "https://a.co/d/03Dy3ncS"],
