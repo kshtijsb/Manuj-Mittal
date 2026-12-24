@@ -6,6 +6,16 @@ include 'components/header.php';
 
 function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
 function article_date($d) { $t = strtotime($d); return $t ? date('M j, Y', $t) : $d; }
+function article_logo($a) {
+    if (!empty($a['logo']) && is_file(__DIR__ . '/' . $a['logo'])) {
+        return '<img class="pub-logo" src="' . e($a['logo']) . '" alt="" loading="lazy">';
+    }
+    // No logo file yet: show the publication's initials
+    $words = preg_split('/[\s&]+/', preg_replace('/^The\s+/i', '', $a['publication']), -1, PREG_SPLIT_NO_EMPTY);
+    $initials = '';
+    foreach (array_slice($words, 0, 2) as $w) { $initials .= mb_strtoupper(mb_substr($w, 0, 1)); }
+    return '<span class="pub-logo pub-logo--initials" aria-hidden="true">' . e($initials) . '</span>';
+}
 
 usort($articles, function ($a, $b) { return strcmp($b['date'], $a['date']); });
 $featured = $articles[0] ?? null;
@@ -115,6 +125,40 @@ $rest = array_slice($articles, 1);
     .article-meta .article-category { color: #8a6a2f; }
 
     .article-meta .sep { color: #bbb; }
+
+    /* Publication logo (or initials badge) next to the publication name */
+    .pub-logo {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        margin-right: 0.3rem;
+    }
+
+    .pub-logo--initials {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        border-color: #000;
+        color: var(--color-gold);
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    /* Keep the logo beside the name; a long name wraps next to it */
+    .article-meta:has(.pub-logo) { flex-wrap: nowrap; }
+    .article-meta:has(.pub-logo) .article-category { min-width: 0; line-height: 1.5; }
+
+    .article-featured .pub-logo {
+        width: 48px;
+        height: 48px;
+    }
 
     .article-featured h2 {
         font-family: 'Times New Roman', Times, serif;
@@ -254,6 +298,7 @@ $rest = array_slice($articles, 1);
         <a class="article-featured" href="<?php echo e($featured['url']); ?>" target="_blank" rel="noopener">
             <span class="article-latest">Latest</span>
             <div class="article-meta">
+                <?php echo article_logo($featured); ?>
                 <span class="article-category"><?php echo e($featured['publication']); ?></span>
             </div>
             <span class="article-date"><?php echo e(article_date($featured['date'])); ?></span>
@@ -267,7 +312,8 @@ $rest = array_slice($articles, 1);
                 <?php foreach ($rest as $a): ?>
                     <a class="article-card" href="<?php echo e($a['url']); ?>" target="_blank" rel="noopener">
                         <div class="article-meta">
-                            <span class="article-category"><?php echo e($a['publication']); ?></span>
+                            <?php echo article_logo($a); ?>
+                <span class="article-category"><?php echo e($a['publication']); ?></span>
                         </div>
                         <span class="article-date"><?php echo e(article_date($a['date'])); ?></span>
                         <h3><?php echo e($a['title']); ?></h3>
