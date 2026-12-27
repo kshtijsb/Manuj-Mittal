@@ -11,13 +11,29 @@ RewriteCond %{HTTP:X-Forwarded-Proto} =http
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # ─────────────────────────────────────────────────────────────────
+# 1a. BLOCK SCRAPERS AND AI BOTS (search engines and link previews
+#     such as Google, Bing, DuckDuckGo, Apple, LinkedIn, Facebook,
+#     WhatsApp and X are still allowed). robots.txt asks the same
+#     politely; this enforces it for bots that ignore robots.txt.
+# ─────────────────────────────────────────────────────────────────
+# AI crawlers and AI training bots
+RewriteCond %{HTTP_USER_AGENT} (GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|Claude-User|Claude-SearchBot|anthropic-ai|CCBot|PerplexityBot|Perplexity-User|Bytespider|Amazonbot|Applebot-Extended|Google-Extended|meta-externalagent|meta-externalfetcher|FacebookBot|Diffbot|cohere-ai|cohere-training|YouBot|Timpibot|ImagesiftBot|Omgilibot|Omgili|AI2Bot|Ai2Bot-Dolma|PanguBot|Kangaroo\ Bot|Scrapy|img2dataset|DuckAssistBot|MistralAI-User|Webzio|iaskspider) [NC,OR]
+# SEO crawlers and site downloaders
+RewriteCond %{HTTP_USER_AGENT} (AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|DataForSeoBot|serpstatbot|MegaIndex|SeznamBot|PetalBot|ZoominfoBot|HTTrack|WebCopier|WebZIP|Offline\ Explorer|SiteSnagger|Teleport|WebStripper|WebReaper|Wget|curl/|python-requests|python-urllib|python-httpx|aiohttp|Go-http-client|libwww-perl|Java/|okhttp|node-fetch|axios/|masscan|zgrab|nikto|sqlmap|nmap|Nuclei|WPScan|dirbuster|gobuster|ffuf) [NC]
+RewriteRule ^ - [F,L]
+
+# Only normal page and form requests (no TRACE, PUT, DELETE and so on)
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|POST)$
+RewriteRule ^ - [F,L]
+
+# ─────────────────────────────────────────────────────────────────
 # 1b. BLOCK FILES THAT AREN'T PART OF THE PUBLIC SITE
 #     Hidden files and folders (.git etc., except .well-known), page
 #     fragments in components/, the dev router and build/config files.
 #     The Docker image leaves most of these out too (.dockerignore).
 # ─────────────────────────────────────────────────────────────────
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
-RewriteRule ^(includes|components)/ - [F,L]
+RewriteRule ^(includes|components|vendor|node_modules)/ - [F,L]
 RewriteRule ^(router\.php|router|Dockerfile|render\.yaml|composer\.(json|lock)|package(-lock)?\.json)$ - [F,L,NC]
 
 # ─────────────────────────────────────────────────────────────────
@@ -63,6 +79,6 @@ Options -Indexes
     Header always set X-XSS-Protection "1; mode=block"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://cdn.jsdelivr.net https://*.googletagmanager.com https://www.paypal.com https://www.paypalobjects.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.amazon.com https://*.ssl-images-amazon.com https://www.paypalobjects.com; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.paypal.com; frame-src https://www.paypal.com https://www.google.com https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self';"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://cdn.jsdelivr.net https://*.googletagmanager.com https://www.paypal.com https://www.paypalobjects.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.amazon.com https://*.ssl-images-amazon.com https://www.paypalobjects.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.paypal.com; frame-src https://www.paypal.com https://www.google.com; form-action 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self';"
     Header always unset X-Powered-By
 </IfModule>
