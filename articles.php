@@ -69,7 +69,10 @@ $rest = array_slice($articles, 1);
 
     .articles-hero h1 {
         font-family: 'Times New Roman', Times, serif;
-        font-size: clamp(2.5rem, 5vw, 4rem);
+        /* Shrinks on narrow screens so the heading stays on one line.
+           !important beats the site-wide phone h1 sizes in style.css. */
+        font-size: min(clamp(2.5rem, 5vw, 4rem), calc((100vw - 3rem) / 11.6)) !important;
+        white-space: nowrap !important;
         color: #000;
         margin: 0 0 1rem;
         line-height: 1.1;
@@ -315,7 +318,7 @@ $rest = array_slice($articles, 1);
 </style>
 
 <section class="articles-hero">
-    <h1>Published Articles</h1>
+    <h1>PUBLISHED ARTICLES</h1>
 </section>
 
 <div class="articles-wrap">
