@@ -155,13 +155,13 @@ require_once __DIR__ . '/../includes/security.php';
                     <li class="show-on-mobile" style="display: none;"><a href="biography">About <span style="font-family: 'Times New Roman', Times, serif; font-size: 1.2em;">MJ</span></a></li>
 
                     <li class="nav-dropdown-wrapper hide-on-mobile">
-                        <a href="store" class="dropdown-trigger">Books <svg class="dropdown-arrow"
+                        <a href="store" class="dropdown-trigger">Library <svg class="dropdown-arrow"
                                 width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor"
                                 stroke-width="2">
                                 <path d="M1 1l4 4 4-4" />
                             </svg></a>
                         <ul class="nav-dropdown">
-                            <li><a href="store">Library</a></li>
+                            <li><a href="store">Books</a></li>
                             <li><a href="articles">Published Articles</a></li>
                         </ul>
                     </li>
