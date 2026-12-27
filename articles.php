@@ -343,7 +343,6 @@ $rest = array_slice($articles, 1);
                         <div class="article-meta">
                             <?php echo article_publication($a); ?>
                         </div>
-                        <span class="article-date"><?php echo e(article_date($a['date'])); ?></span>
                         <h3><?php echo e($a['title']); ?></h3>
                         <p class="article-excerpt"><?php echo e($a['summary']); ?></p>
                         <span class="article-card-link">Read article <span aria-hidden="true">&#8599;</span><span class="sr-only"> on <?php echo e($a['publication']); ?> (opens in a new tab)</span></span>
