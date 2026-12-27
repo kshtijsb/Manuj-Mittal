@@ -315,7 +315,7 @@ $rest = array_slice($articles, 1);
 </style>
 
 <section class="articles-hero">
-    <h1>Published Articles</h1>
+    <h1>PUBLISHED ARTICLES</h1>
 </section>
 
 <div class="articles-wrap">
