@@ -32,7 +32,7 @@ $books = [
             "paperback" => ["price" => "14.50", "label" => "Classic Paperback Edition", "url" => "https://a.co/d/03Dy3ncS"],
             "amazon Kindle" => ["price" => "5.23", "label" => "Digital Edition for Kindle", "url" => "https://www.amazon.com/dp/B0HJLDGKJ6"]
         ],
-        "desc" => "Book geared towards the Education sector. Co-Authors (Educators) from across the globe discuss ways on how to reimagine curriculum and learning objectives in this fast evolving world.",
+        "desc" => "Book geared towards the Education Sector. Educators from across the globe discuss ways on how to reimagine curriculum and learning objectives in this fast evolving world.",
         "image" => "assets/educational-luminaries-full.jpg",
         "image_alt" => "Front and back covers of Educational Luminaries: Flipping the Script for Learners of Today and Tomorrow",
         "image_wide" => true,
