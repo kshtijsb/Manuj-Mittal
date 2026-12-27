@@ -846,8 +846,10 @@ include 'components/header.php';
                     <span id="booking-summary-text">Loading…</span>
                 </div>
 
-                <form id="booking-form" action="https://api.web3forms.com/submit" method="POST">
-                    <input type="hidden" name="access_key" value="64485f2f-6a99-4da8-8e58-ce77d9357983">
+                <form id="booking-form" action="send" method="POST">
+                    <input type="hidden" name="form" value="booking">
+                    <?php echo csrf_input(); ?>
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off">
                     <input type="hidden" name="subject" id="form-subject" value="New Meeting Booking">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="meeting_date" id="form-date">
@@ -1113,8 +1115,9 @@ include 'components/header.php';
 
         const data = new FormData(this);
 
-        fetch('https://api.web3forms.com/submit', {
+        fetch('send', {
             method: 'POST',
+            headers: { 'Accept': 'application/json' },
             body: data
         })
         .then(res => res.json())

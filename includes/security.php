@@ -105,7 +105,8 @@ function rate_limit(string $key, int $max = 3, int $window = 900): bool {
  * Get the visitor's real IP address (handles proxies).
  */
 function get_visitor_ip(): string {
-    $keys = ['HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR'];
+    // Client-IP can be set to anything by the visitor, so it isn't used
+    $keys = ['HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR'];
     foreach ($keys as $key) {
         if (!empty($_SERVER[$key])) {
             $ip = trim(explode(',', $_SERVER[$key])[0]);

@@ -1179,9 +1179,9 @@ include 'components/header.php';
                         Message sent successfully! We will get back to you soon.
                     </div>
 
-                    <form id="general-message-form" action="https://api.web3forms.com/submit" method="POST"
+                    <form id="general-message-form" action="send" method="POST"
                         style="display: flex; flex-direction: column; gap: 2rem;">
-                        <input type="hidden" name="access_key" value="768f4eff-35e7-4e1a-b6ec-d84d0862a4a0">
+                        <input type="hidden" name="form" value="contact">
                         <input type="hidden" name="subject" value="New Inquiry from Contact Page">
                         <input type="hidden" name="_captcha" value="true">
                         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
@@ -1242,9 +1242,10 @@ include 'components/header.php';
                         <span id="sch-summary-text">—</span>
                     </div>
 
-                    <form id="sch-booking-form" action="https://api.web3forms.com/submit" method="POST"
+                    <form id="sch-booking-form" action="send" method="POST"
                         style="display:flex;flex-direction:column;gap:1.5rem;">
-                        <input type="hidden" name="access_key" value="768f4eff-35e7-4e1a-b6ec-d84d0862a4a0">
+                        <input type="hidden" name="form" value="schedule">
+                        <?php echo csrf_input(); ?>
                         <input type="hidden" name="_captcha" value="true">
                         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
                         <input type="hidden" name="subject" id="sch-form-subject" value="New Meeting Booking">
@@ -1482,7 +1483,7 @@ include 'components/header.php';
             btn.innerHTML = 'SENDING...';
             btn.disabled = true;
 
-            fetch('https://api.web3forms.com/submit', {
+            fetch('send', {
                 method: 'POST',
                 headers: { 'Accept': 'application/json' },
                 body: new FormData(this)
@@ -1509,7 +1510,7 @@ include 'components/header.php';
             btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:schSpin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Confirming…';
             btn.disabled = true;
 
-            fetch('https://api.web3forms.com/submit', {
+            fetch('send', {
                 method: 'POST',
                 headers: { 'Accept': 'application/json' },
                 body: new FormData(this)
