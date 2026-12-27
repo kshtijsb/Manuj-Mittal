@@ -29,7 +29,7 @@ $books = [
         "tag" => "New Release",
         "amazon_url" => "https://www.amazon.com/dp/B0HJLDGKJ6",
         "formats" => [
-            "paperback" => ["price" => "14.50", "label" => "Classic Paperback Edition", "url" => "https://a.co/d/03Dy3ncS"],
+            "paperback" => ["price" => "20.00", "label" => "Classic Paperback Edition", "url" => "https://a.co/d/03Dy3ncS"],
             "amazon Kindle" => ["price" => "5.23", "label" => "Digital Edition for Kindle", "url" => "https://www.amazon.com/dp/B0HJLDGKJ6"]
         ],
         "desc" => "Book geared towards the Education Sector. Educators from across the globe discuss ways on how to reimagine curriculum and learning objectives in this fast evolving world.",
